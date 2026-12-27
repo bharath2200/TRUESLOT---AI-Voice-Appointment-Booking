@@ -79,16 +79,16 @@ export default function DoctorDashboard() {
     const pin = loginPin.trim();
 
     if (!query) {
-      setLoginError('Please enter your Doctor ID or registered mobile number.');
+      setLoginError('Enter Doctor ID or mobile number.');
       return;
     }
     if (!pin) {
-      setLoginError('Please enter your password / PIN.');
+      setLoginError('Enter password / PIN.');
       return;
     }
 
     if (doctors.length === 0) {
-      setLoginError('No doctors registered in TRUESLOT yet. Please register your doctor in Admin Panel first.');
+      setLoginError('Invalid Doctor Details');
       return;
     }
 
@@ -113,10 +113,10 @@ export default function DoctorDashboard() {
       if (savedPass === pin) {
         loginDoctor(found);
       } else {
-        setLoginError('Incorrect Password / PIN. Please enter the password assigned by Admin.');
+        setLoginError('Invalid Doctor Details');
       }
     } else {
-      setLoginError(`No doctor account found matching "${query}". Please check the phone number or Doctor ID registered by Admin.`);
+      setLoginError('Invalid Doctor Details');
     }
   };
 

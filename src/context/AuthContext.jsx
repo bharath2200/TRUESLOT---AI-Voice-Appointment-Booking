@@ -356,7 +356,7 @@ export const AuthProvider = ({ children }) => {
     });
 
     if (!matched) {
-      throw new Error('No patient account found with this mobile number or email. Please create an account first.');
+      throw new Error('Invalid Login Details');
     }
 
     const inputHash = await hashPassword(rawPassword);
@@ -365,7 +365,7 @@ export const AuthProvider = ({ children }) => {
       : matched.password === rawPassword;
 
     if (!valid) {
-      throw new Error('Incorrect password. Please try again.');
+      throw new Error('Invalid Login Details');
     }
 
     return loginPatient(matched);

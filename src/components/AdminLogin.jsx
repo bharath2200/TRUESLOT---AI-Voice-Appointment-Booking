@@ -38,7 +38,7 @@ export default function AdminLogin({ onLoginSuccess }) {
           navigate('/admin');
         }
       } else {
-        setError('Invalid admin credentials. Please check email and password.');
+        setError('Invalid Admin Credentials');
       }
       setIsLoading(false);
     }, 600);

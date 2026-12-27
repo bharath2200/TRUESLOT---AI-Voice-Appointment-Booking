@@ -27,11 +27,11 @@ export default function HospitalDashboard() {
     const pin = loginPin.trim();
 
     if (!query) {
-      setLoginError('Please enter your Registered Mobile or Staff ID.');
+      setLoginError('Enter mobile, Staff ID or email.');
       return;
     }
     if (!pin) {
-      setLoginError('Please enter your Password / PIN.');
+      setLoginError('Enter password / PIN.');
       return;
     }
 
@@ -66,7 +66,7 @@ export default function HospitalDashboard() {
         loginHospital(parentHosp);
         return;
       } else {
-        setLoginError('Incorrect Password / PIN for this staff account.');
+        setLoginError('Invalid Staff Details');
         return;
       }
     }
@@ -90,12 +90,12 @@ export default function HospitalDashboard() {
         loginHospital(hospMatch);
         return;
       } else {
-        setLoginError('Incorrect Password / PIN for this hospital.');
+        setLoginError('Invalid Staff Details');
         return;
       }
     }
 
-    setLoginError(`No hospital staff or hospital account found matching "${query}". Hospital staff accounts are created by Doctors.`);
+    setLoginError('Invalid Staff Details');
   };
 
   // If hospital staff is not logged in, display the dedicated Hospital Staff Login screen in clean medical white
