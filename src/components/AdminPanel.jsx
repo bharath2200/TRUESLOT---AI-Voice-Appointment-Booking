@@ -4,13 +4,15 @@ import {
   CreditCard, Settings, FileSpreadsheet, Download, LogOut, CheckCircle2,
   XCircle, Clock, AlertTriangle, Search, Sparkles, ExternalLink, ArrowRight,
   Shield, Stethoscope, ChevronRight, Menu, X, Plus, Filter, Trash2, Globe, Eye,
-  Database, RefreshCw, Copy, Check, Pencil, MapPin, Phone
+  Database, RefreshCw, Copy, Check, Pencil, MapPin, Phone, Activity
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useBooking } from '../context/BookingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { exportAiCallsExcel, exportAppointmentsExcel } from '../services/excelService';
+import { getErrorLogs, subscribeTelemetry } from '../services/telemetryService';
+import WebsitePerformanceTab from './WebsitePerformanceTab';
 import trueslotLogo from '../assets/TRUESLOT.png';
 
 export default function AdminPanel() {
@@ -31,6 +33,7 @@ export default function AdminPanel() {
     updateSubscriptionPlan,
     appointments,
     callLogs,
+    hospitalStaff,
     confirmAppointment,
     declineAppointment,
     systemPolicies,
@@ -50,6 +53,16 @@ export default function AdminPanel() {
 
   const [copiedRules, setCopiedRules] = useState(false);
   const [syncMessage, setSyncMessage] = useState(null);
+  const [perfErrorCount, setPerfErrorCount] = useState(() =>
+    getErrorLogs().filter((l) => l.level !== 'warn').length
+  );
+
+  React.useEffect(() => {
+    const syncCount = () => {
+      setPerfErrorCount(getErrorLogs().filter((l) => l.level !== 'warn').length);
+    };
+    return subscribeTelemetry(syncCount);
+  }, []);
 
   // Active Navigation Tab
   // 'overview' | 'add-doctor' | 'doctors' | 'appointments' | 'calls' | 'hospitals' | 'subscriptions' | 'settings'
@@ -510,6 +523,7 @@ export default function AdminPanel() {
     { id: 'calls', label: 'Smart AI Telecaller', icon: PhoneCall, badge: callLogs.length },
     { id: 'hospitals', label: 'Partner Hospitals', icon: Building2, badge: (hospitals || []).length },
     { id: 'subscriptions', label: 'Subscriptions & MRR', icon: CreditCard },
+    { id: 'performance', label: 'Website Performance', icon: Activity, badge: perfErrorCount > 0 ? perfErrorCount : undefined },
     { id: 'settings', label: 'Policies & Timeouts', icon: Settings },
   ];
 
@@ -2010,6 +2024,20 @@ export default function AdminPanel() {
                 </div>
               </div>
             </div>
+          )}
+
+          {/* ----------------- TAB 9: WEBSITE PERFORMANCE, ANALYTICS & ERROR LOGS ----------------- */}
+          {activeTab === 'performance' && (
+            <WebsitePerformanceTab
+              appointments={appointments}
+              doctors={doctors}
+              hospitals={hospitals}
+              callLogs={callLogs}
+              hospitalStaff={hospitalStaff}
+              firebaseStatus={firebaseStatus}
+              firebaseError={firebaseError}
+              outperoStatus={outperoStatus}
+            />
           )}
         </main>
       </div>
