@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TRUESLOT Healthcare Platform - Real-time Database Rules
+    // Allows patient bookings, doctor management, hospital directories, and call logs.
+    match /hospitals/{hospitalId} {
+      allow read, write: if true;
+    }
+    match /clinics/{clinicId} {
+      allow read, write: if true;
+    }
+    match /doctors/{doctorId} {
+      allow read, write: if true;
+    }
+    match /appointments/{appointmentId} {
+      allow read, write: if true;
+    }
+    match /callLogs/{callId} {
+      allow read, write: if true;
+    }
+    match /hospitalStaff/{staffId} {
+      allow read, write: if true;
+    }
+    match /slotInventory/{slotId} {
+      allow read, write: if true;
+    }
+    match /subscriptionPlans/{planId} {
+      allow read, write: if true;
+    }
+    match /systemSettings/{settingId} {
+      allow read, write: if true;
+    }
+    
+    // Default fallback for any newly created collections
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
