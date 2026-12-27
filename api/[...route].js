@@ -191,10 +191,21 @@ export default async function handler(req, res) {
   try {
     // 1. Health Check
     if (req.method === 'GET' && (routePath === '/' || routePath === '/health')) {
+      const outperoConfigured = Boolean(
+        process.env.OUTPERO_LEAD_INTAKE_URL || process.env.OUTPERO_API_KEY
+      );
+      const outperoMode = process.env.OUTPERO_LEAD_INTAKE_URL
+        ? 'lead_intake'
+        : process.env.OUTPERO_API_KEY
+          ? 'api_key'
+          : 'unconfigured';
+
       return res.status(200).json({
         success: true,
         service: 'TRUESLOT Serverless API (Free Spark + Vercel)',
         projectId: firebaseConfig.projectId,
+        outperoConfigured,
+        outperoMode,
         endpoints: [
           'GET /api/health',
           'POST /api/outpero/trigger',

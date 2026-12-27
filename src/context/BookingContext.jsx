@@ -16,7 +16,7 @@ import {
   seedInitialFirestoreData,
   syncLocalStateToFirestore,
 } from '../services/firestoreService';
-import { triggerOutperoCall, getOutperoStatus } from '../services/outperoService';
+import { triggerOutperoCall, getOutperoStatus, fetchServerOutperoStatus } from '../services/outperoService';
 
 const BookingContext = createContext();
 
@@ -97,6 +97,13 @@ export const BookingProvider = ({ children }) => {
 
   // Active AI Call Simulator Modal State
   const [activeAiCall, setActiveAiCall] = useState(null);
+  const [outperoStatus, setOutperoStatus] = useState(() => getOutperoStatus());
+
+  useEffect(() => {
+    fetchServerOutperoStatus().then((status) => {
+      if (status) setOutperoStatus(status);
+    });
+  }, []);
 
   // Active Booking Form Modal State (for booking directly from doctor cards)
   const [selectedDoctorForBooking, setSelectedDoctorForBooking] = useState(null);
@@ -1536,7 +1543,7 @@ export const BookingProvider = ({ children }) => {
         syncAllToFirebase,
         seedFirebase,
         // Outpero AI Telecalling
-        outperoStatus: getOutperoStatus(),
+        outperoStatus,
         triggerOutperoCall,
       }}
     >

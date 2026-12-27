@@ -105,7 +105,7 @@ export async function triggerOutperoCall(appointmentData) {
 }
 
 /**
- * Check Outpero integration health
+ * Check Outpero integration health (client env or server /api/health)
  */
 export function getOutperoStatus() {
   const isLive = Boolean(OUTPERO_CONFIG.apiKey && OUTPERO_CONFIG.apiKey.startsWith('op_live_'));
@@ -117,4 +117,30 @@ export function getOutperoStatus() {
       ? `${OUTPERO_CONFIG.apiKey.slice(0, 11)}...${OUTPERO_CONFIG.apiKey.slice(-6)}`
       : 'Server Proxy (/api/outpero/trigger)',
   };
+}
+
+/**
+ * Query Vercel serverless /api/health to detect server-side Outpero env config
+ */
+export async function fetchServerOutperoStatus() {
+  const clientStatus = getOutperoStatus();
+  try {
+    const resp = await fetch('/api/health');
+    if (!resp.ok) return clientStatus;
+    const data = await resp.json().catch(() => null);
+    if (data?.outperoConfigured) {
+      return {
+        configured: true,
+        isLive: true,
+        provider: 'Outpero AI Telecalling',
+        keyMasked:
+          data.outperoMode === 'lead_intake'
+            ? 'Server Lead Intake Live'
+            : 'Server API Key Live',
+      };
+    }
+  } catch {
+    // Localhost without Vercel API uses clientStatus
+  }
+  return clientStatus;
 }
