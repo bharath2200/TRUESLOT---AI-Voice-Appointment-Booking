@@ -153,7 +153,7 @@ export default function PatientHome() {
                 className="rounded-3xl bg-white border border-slate-200 hover:border-teal-500/60 transition-all p-5 flex flex-col justify-between shadow-sm hover:shadow-xl cursor-pointer group"
               >
                 <div>
-                  <div className="relative h-40 rounded-2xl overflow-hidden mb-4 border border-slate-100">
+                  <div className="relative w-full aspect-video overflow-hidden mb-4 border border-slate-100">
                     <img
                       src={hospital.image}
                       alt={hospital.name}

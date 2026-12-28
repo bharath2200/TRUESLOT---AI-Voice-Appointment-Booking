@@ -87,8 +87,8 @@ export default function HospitalsDirectory() {
                 className="rounded-3xl bg-white border border-slate-200 hover:border-emerald-500/60 transition-all p-5 flex flex-col justify-between shadow-sm hover:shadow-xl group"
               >
                 <div>
-                  {/* Hospital Image banner */}
-                  <div className="relative h-44 rounded-2xl overflow-hidden mb-4 border border-slate-100">
+                  {/* Hospital Image banner (16:9, square corners) */}
+                  <div className="relative w-full aspect-video overflow-hidden mb-4 border border-slate-100">
                     <img
                       src={hospital.image || 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80'}
                       alt={hospital.name}
